@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Universe — The Intelligence Landscape</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#07080f;--surface:#0d0f1e;--surface2:#131628;--border:rgba(255,255,255,0.07);--text:#e8eaf6;--text-muted:#7b82aa;--accent:#6c63ff;--accent2:#00d4aa;--gold:#f5c842;}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;overflow-x:hidden;}
+body::before{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");pointer-events:none;z-index:0;opacity:.4;}
+
+nav{position:fixed;top:0;left:0;right:0;z-index:50;padding:16px 32px;display:flex;align-items:center;justify-content:space-between;background:rgba(7,8,15,.85);backdrop-filter:blur(14px);border-bottom:1px solid var(--border);}
+.nav-logo{font-family:'Syne',sans-serif;font-weight:800;font-size:1.1rem;display:flex;align-items:center;gap:8px;}
+.nav-logo span{color:var(--accent);}
+.orb-small{width:8px;height:8px;border-radius:50%;background:linear-gradient(135deg,#6c63ff,#00d4aa);animation:pulse 2s infinite;}
+.nav-links{display:flex;gap:6px;}
+.nav-links a,.nav-links button{font-size:.88rem;color:var(--text-muted);text-decoration:none;background:transparent;border:none;cursor:pointer;font-family:'DM Sans',sans-serif;padding:8px 16px;border-radius:100px;transition:color .2s,background .2s;}
+.nav-links a:hover,.nav-links button:hover{color:var(--text);background:rgba(255,255,255,.06);}
+.nav-compare{background:rgba(108,99,255,.15)!important;border:1px solid rgba(108,99,255,.3)!important;color:#a09fff!important;}
+.nav-compare:hover{background:rgba(108,99,255,.25)!important;color:#c0bbff!important;}
+
+#hero{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;position:relative;padding:2rem;overflow:hidden;}
+.hero-orbs{position:absolute;inset:0;pointer-events:none;}
+.orb{position:absolute;border-radius:50%;filter:blur(120px);opacity:.18;animation:drift 12s ease-in-out infinite alternate;}
+.orb1{width:600px;height:600px;background:#6c63ff;top:-100px;left:-150px;}
+.orb2{width:500px;height:500px;background:#00d4aa;bottom:-80px;right:-100px;animation-delay:-4s;}
+.orb3{width:350px;height:350px;background:#f5c842;top:40%;left:55%;animation-delay:-8s;}
+@keyframes drift{from{transform:translate(0,0) scale(1)}to{transform:translate(40px,30px) scale(1.08)}}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.4;transform:scale(.6)}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+
+.hero-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(108,99,255,.15);border:1px solid rgba(108,99,255,.3);border-radius:100px;padding:6px 18px;font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:#a09fff;margin-bottom:2rem;animation:fadeUp .8s ease both;}
+.hero-badge .dot{width:6px;height:6px;border-radius:50%;background:#6c63ff;animation:pulse 2s infinite;}
+.hero-title{font-family:'Syne',sans-serif;font-size:clamp(3rem,8vw,7rem);font-weight:800;line-height:.95;letter-spacing:-.03em;animation:fadeUp .9s .1s ease both;}
+.hero-title .line2{font-family:'Instrument Serif',serif;font-style:italic;font-weight:400;background:linear-gradient(135deg,#6c63ff,#00d4aa,#f5c842);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;display:block;}
+.hero-sub{margin-top:1.5rem;font-size:clamp(.95rem,2vw,1.15rem);color:var(--text-muted);max-width:560px;line-height:1.7;animation:fadeUp .9s .2s ease both;}
+.hero-cta{margin-top:2.5rem;display:flex;gap:12px;flex-wrap:wrap;justify-content:center;animation:fadeUp .9s .3s ease both;}
+.btn-primary{background:linear-gradient(135deg,#6c63ff,#5a52e0);color:#fff;border:none;border-radius:100px;padding:14px 32px;font-size:.95rem;font-weight:500;cursor:pointer;transition:transform .2s,box-shadow .2s;font-family:'DM Sans',sans-serif;box-shadow:0 0 30px rgba(108,99,255,.4);}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 8px 40px rgba(108,99,255,.5);}
+.btn-ghost{background:transparent;color:var(--text);border:1px solid var(--border);border-radius:100px;padding:14px 32px;font-size:.95rem;font-weight:500;cursor:pointer;transition:border-color .2s,background .2s;font-family:'DM Sans',sans-serif;}
+.btn-ghost:hover{border-color:rgba(255,255,255,.25);background:rgba(255,255,255,.04);}
+.hero-stats{margin-top:5rem;display:flex;gap:3rem;flex-wrap:wrap;justify-content:center;animation:fadeUp .9s .4s ease both;}
+.stat{text-align:center;}
+.stat-num{font-family:'Syne',sans-serif;font-size:2rem;font-weight:700;}
+.stat-label{font-size:.8rem;color:var(--text-muted);text-transform:uppercase;letter-spacing:.08em;margin-top:2px;}
+
+.section{padding:80px 24px;position:relative;z-index:1;}
+.section-label{font-size:.78rem;letter-spacing:.15em;text-transform:uppercase;color:var(--accent);font-weight:600;margin-bottom:.75rem;}
+.section-title{font-family:'Syne',sans-serif;font-size:clamp(1.8rem,4vw,3rem);font-weight:800;letter-spacing:-.02em;line-height:1.1;}
+.section-title em{font-family:'Instrument Serif',serif;font-style:italic;font-weight:400;}
+
+.ticker-wrap{overflow:hidden;white-space:nowrap;border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:12px 0;background:var(--surface);}
+.ticker{display:inline-block;animation:ticker 40s linear infinite;font-size:.8rem;color:var(--text-muted);}
+@keyframes ticker{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+.search-wrap{max-width:480px;margin:0 auto 2rem;position:relative;}
+.search-inp{width:100%;padding:14px 20px 14px 48px;background:var(--surface2);border:1px solid var(--border);border-radius:100px;color:var(--text);font-size:.92rem;font-family:'DM Sans',sans-serif;outline:none;transition:border-color .2s;}
+.search-inp:focus{border-color:rgba(108,99,255,.5);}
+.search-inp::placeholder{color:var(--text-muted);}
+.search-icon{position:absolute;left:16px;top:50%;transform:translateY(-50%);color:var(--text-muted);font-size:1rem;}
+
+.categories{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:2rem;max-width:1400px;margin-left:auto;margin-right:auto;}
+.cat-btn{padding:8px 20px;border-radius:100px;font-size:.83rem;font-weight:500;border:1px solid var(--border);background:transparent;color:var(--text-muted);cursor:pointer;transition:all .2s;font-family:'DM Sans',sans-serif;}
+.cat-btn.active,.cat-btn:hover{background:rgba(108,99,255,.15);border-color:rgba(108,99,255,.35);color:#a09fff;}
+
+.companies-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:20px;max-width:1400px;margin:2rem auto 0;}
+.company-card{background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:28px;cursor:pointer;transition:transform .3s cubic-bezier(.2,.8,.3,1),box-shadow .3s,border-color .3s;position:relative;overflow:hidden;animation:fadeUp .6s ease both;}
+.company-card::before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 30% 20%,var(--card-color,#6c63ff) 0%,transparent 60%);opacity:0;transition:opacity .3s;}
+.company-card:hover{transform:translateY(-6px);border-color:var(--card-color,var(--accent));}
+.company-card:hover::before{opacity:.07;}
+.company-card:hover .explore-btn{background:var(--card-color,var(--accent));border-color:transparent;color:#fff;}
+.company-logo-row{display:flex;align-items:center;gap:14px;margin-bottom:20px;}
+.company-logo{width:52px;height:52px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:1.5rem;background:var(--surface2);border:1px solid var(--border);flex-shrink:0;}
+.company-name{font-family:'Syne',sans-serif;font-size:1.25rem;font-weight:700;}
+.company-tagline{font-size:.82rem;color:var(--text-muted);margin-top:2px;}
+.company-desc{font-size:.9rem;color:var(--text-muted);line-height:1.65;margin-bottom:20px;}
+.company-tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:20px;}
+.tag{font-size:.72rem;font-weight:500;letter-spacing:.04em;padding:4px 11px;border-radius:100px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.08);color:var(--text-muted);}
+.tag.highlight{background:rgba(108,99,255,.15);border-color:rgba(108,99,255,.3);color:#a09fff;}
+.company-meta{display:flex;align-items:center;justify-content:space-between;}
+.offering-count{font-size:.82rem;color:var(--text-muted);}
+.offering-count strong{color:var(--text);font-weight:600;}
+.explore-btn{display:flex;align-items:center;gap:6px;background:rgba(255,255,255,.07);border:1px solid var(--border);border-radius:100px;padding:8px 18px;font-size:.82rem;font-weight:500;color:var(--text);transition:background .2s,border-color .2s;}
+
+.modal-overlay{position:fixed;inset:0;background:rgba(7,8,15,.92);backdrop-filter:blur(16px);z-index:100;display:flex;align-items:flex-start;justify-content:center;padding:2rem 1rem;overflow-y:auto;opacity:0;pointer-events:none;transition:opacity .3s;}
+.modal-overlay.open{opacity:1;pointer-events:all;}
+.modal{background:var(--surface);border:1px solid rgba(255,255,255,.1);border-radius:24px;width:100%;max-width:1200px;padding:40px;position:relative;transform:translateY(30px) scale(.97);transition:transform .4s cubic-bezier(.2,.8,.3,1);margin:auto;}
+.modal-overlay.open .modal{transform:translateY(0) scale(1);}
+.modal-close,.detail-close,.compare-close{width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.07);border:1px solid var(--border);color:var(--text);font-size:1.2rem;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background .2s;flex-shrink:0;}
+.modal-close:hover,.detail-close:hover,.compare-close:hover{background:rgba(255,255,255,.14);}
+.modal-close{position:absolute;top:20px;right:20px;}
+.detail-close{position:absolute;top:20px;right:20px;}
+.modal-header{display:flex;align-items:center;gap:20px;margin-bottom:12px;}
+.modal-logo{width:64px;height:64px;border-radius:18px;background:var(--surface2);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:2rem;flex-shrink:0;}
+.modal-company-name{font-family:'Syne',sans-serif;font-size:2rem;font-weight:800;}
+.modal-company-tagline{color:var(--text-muted);font-size:.95rem;margin-top:3px;}
+.modal-desc{color:var(--text-muted);line-height:1.7;margin-bottom:2rem;max-width:800px;}
+.offerings-title{font-family:'Syne',sans-serif;font-size:1.1rem;font-weight:700;margin-bottom:1.25rem;display:flex;align-items:center;gap:10px;}
+.offerings-title::after{content:'';flex:1;height:1px;background:var(--border);}
+.offerings-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px;}
+.offering-card{background:var(--surface2);border:1px solid var(--border);border-radius:16px;padding:20px;cursor:pointer;transition:transform .2s,border-color .2s,box-shadow .2s;position:relative;overflow:hidden;}
+.offering-card:hover{transform:translateY(-3px);border-color:var(--offer-color,var(--accent));box-shadow:0 8px 30px rgba(0,0,0,.3);}
+.offering-card::after{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:var(--offer-color,var(--accent));opacity:0;transition:opacity .2s;}
+.offering-card:hover::after{opacity:1;}
+.offer-icon{font-size:1.8rem;margin-bottom:10px;}
+.offer-name{font-family:'Syne',sans-serif;font-size:.95rem;font-weight:700;margin-bottom:4px;}
+.offer-type{font-size:.72rem;text-transform:uppercase;letter-spacing:.08em;color:var(--offer-color,var(--accent));font-weight:600;margin-bottom:8px;}
+.offer-summary{font-size:.82rem;color:var(--text-muted);line-height:1.55;}
+.offer-version{margin-top:10px;font-size:.75rem;background:rgba(255,255,255,.05);border-radius:6px;padding:4px 8px;display:inline-block;color:var(--text-muted);}
+
+.detail-overlay{position:fixed;inset:0;background:rgba(7,8,15,.96);backdrop-filter:blur(20px);z-index:200;display:flex;align-items:flex-start;justify-content:center;padding:2rem 1rem;overflow-y:auto;opacity:0;pointer-events:none;transition:opacity .3s;}
+.detail-overlay.open{opacity:1;pointer-events:all;}
+.detail-modal{background:var(--surface);border:1px solid rgba(255,255,255,.1);border-radius:24px;width:100%;max-width:900px;padding:40px;position:relative;transform:translateY(40px);transition:transform .4s cubic-bezier(.2,.8,.3,1);margin:auto;}
+.detail-overlay.open .detail-modal{transform:translateY(0);}
+.detail-hero{display:flex;align-items:flex-start;gap:20px;margin-bottom:2rem;}
+.detail-icon{font-size:3rem;}
+.detail-name{font-family:'Syne',sans-serif;font-size:1.8rem;font-weight:800;}
+.detail-type{font-size:.8rem;text-transform:uppercase;letter-spacing:.1em;font-weight:600;margin-top:4px;}
+.detail-version-badge{display:inline-flex;align-items:center;gap:6px;background:rgba(0,212,170,.12);border:1px solid rgba(0,212,170,.25);color:#00d4aa;border-radius:100px;padding:4px 14px;font-size:.78rem;font-weight:500;margin-top:8px;}
+.detail-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:1.5rem;}
+.detail-block{background:var(--surface2);border:1px solid var(--border);border-radius:16px;padding:20px;}
+.detail-block.full{grid-column:1/-1;}
+.db-label{font-size:.72rem;text-transform:uppercase;letter-spacing:.1em;color:var(--text-muted);font-weight:600;margin-bottom:10px;display:flex;align-items:center;gap:6px;}
+.db-content{font-size:.9rem;line-height:1.65;}
+.db-content ul{padding-left:1.2rem;}
+.db-content li{margin-bottom:4px;color:var(--text-muted);}
+.db-content li::marker{color:var(--accent);}
+.db-content strong{color:var(--text);font-weight:600;}
+.price-highlight{font-family:'Syne',sans-serif;font-size:1.6rem;font-weight:700;color:var(--gold);}
+.price-sub{font-size:.8rem;color:var(--text-muted);margin-top:2px;}
+.projects-list{display:flex;flex-wrap:wrap;gap:6px;}
+.project-pill{background:rgba(108,99,255,.12);border:1px solid rgba(108,99,255,.2);border-radius:100px;padding:5px 14px;font-size:.8rem;color:#a09fff;}
+.coming-tag{display:inline-flex;align-items:center;gap:5px;background:rgba(245,200,66,.1);border:1px solid rgba(245,200,66,.2);border-radius:100px;padding:4px 12px;font-size:.78rem;color:var(--gold);margin-bottom:6px;}
+
+/* ════════ COMPARE OVERLAY ════════ */
+.compare-overlay{position:fixed;inset:0;background:rgba(7,8,15,.97);backdrop-filter:blur(20px);z-index:300;display:flex;flex-direction:column;opacity:0;pointer-events:none;transition:opacity .3s;overflow-y:auto;}
+.compare-overlay.open{opacity:1;pointer-events:all;}
+.compare-inner{max-width:1300px;width:100%;margin:auto;padding:40px 24px;}
+.compare-header{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:2rem;gap:16px;}
+.compare-title{font-family:'Syne',sans-serif;font-size:1.8rem;font-weight:800;}
+.compare-sub{color:var(--text-muted);font-size:.88rem;margin-top:4px;}
+
+.compare-modes{display:flex;gap:8px;margin-bottom:2rem;background:var(--surface2);padding:5px;border-radius:14px;width:fit-content;}
+.mode-tab{padding:10px 22px;border-radius:10px;border:none;background:transparent;color:var(--text-muted);font-family:'DM Sans',sans-serif;font-size:.9rem;font-weight:500;cursor:pointer;transition:all .2s;white-space:nowrap;}
+.mode-tab.active{background:var(--surface);color:var(--text);box-shadow:0 2px 12px rgba(0,0,0,.5);}
+
+/* USE CASE */
+.uc-search-wrap{position:relative;margin-bottom:1.5rem;}
+.uc-input{width:100%;padding:18px 140px 18px 56px;background:var(--surface2);border:2px solid rgba(108,99,255,.3);border-radius:16px;color:var(--text);font-size:1rem;font-family:'DM Sans',sans-serif;outline:none;transition:border-color .2s;}
+.uc-input:focus{border-color:var(--accent);}
+.uc-input::placeholder{color:var(--text-muted);}
+.uc-search-icon{position:absolute;left:18px;top:50%;transform:translateY(-50%);font-size:1.3rem;}
+.uc-run-btn{position:absolute;right:10px;top:50%;transform:translateY(-50%);background:var(--accent);color:#fff;border:none;border-radius:10px;padding:10px 20px;font-family:'DM Sans',sans-serif;font-size:.88rem;font-weight:500;cursor:pointer;transition:background .2s;white-space:nowrap;}
+.uc-run-btn:hover{background:#5a52e0;}
+
+.uc-suggestions{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:2rem;}
+.uc-chip{padding:7px 15px;border:1px solid var(--border);border-radius:100px;font-size:.8rem;color:var(--text-muted);cursor:pointer;transition:all .2s;background:var(--surface2);}
+.uc-chip:hover{border-color:rgba(108,99,255,.4);color:#a09fff;background:rgba(108,99,255,.1);}
+
+.uc-results{display:none;}
+.uc-best-label{font-family:'Syne',sans-serif;font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);font-weight:700;margin-bottom:12px;display:flex;align-items:center;gap:8px;}
+.uc-results-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px;margin-bottom:1.5rem;}
+.uc-model-card{background:var(--surface2);border:1px solid var(--border);border-radius:16px;padding:20px;position:relative;transition:transform .2s,border-color .2s,box-shadow .2s;cursor:pointer;}
+.uc-model-card:hover{transform:translateY(-3px);box-shadow:0 8px 28px rgba(0,0,0,.3);}
+.uc-model-card.best{border-color:var(--gold);background:linear-gradient(135deg,rgba(245,200,66,.07),var(--surface2));}
+.uc-model-card.best::before{content:'⭐ Best Match';position:absolute;top:-11px;left:18px;background:var(--gold);color:#07080f;font-size:.68rem;font-weight:700;letter-spacing:.08em;padding:3px 12px;border-radius:100px;}
+.uc-score-bar{height:4px;border-radius:2px;background:rgba(255,255,255,.08);margin:10px 0 5px;overflow:hidden;}
+.uc-score-fill{height:100%;border-radius:2px;background:linear-gradient(90deg,var(--accent),var(--accent2));width:0%;transition:width 1s cubic-bezier(.2,.8,.3,1);}
+.uc-score-label{font-size:.7rem;color:var(--text-muted);text-align:right;}
+.uc-model-header{display:flex;align-items:center;gap:10px;margin-bottom:8px;}
+.uc-model-icon{font-size:1.5rem;}
+.uc-model-name{font-family:'Syne',sans-serif;font-size:.92rem;font-weight:700;}
+.uc-model-company{font-size:.73rem;color:var(--text-muted);}
+.uc-reason{font-size:.76rem;color:var(--text-muted);margin-bottom:3px;display:flex;align-items:flex-start;gap:5px;}
+.uc-reason::before{content:'✓';color:var(--accent2);font-weight:700;flex-shrink:0;}
+
+/* MANUAL COMPARE */
+.manual-step{margin-bottom:2rem;}
+.manual-step-title{font-family:'Syne',sans-serif;font-size:1rem;font-weight:700;margin-bottom:1rem;display:flex;align-items:center;gap:10px;}
+.step-num{width:24px;height:24px;border-radius:50%;background:var(--accent);color:#fff;font-size:.75rem;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.model-picker-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:9px;max-height:300px;overflow-y:auto;padding:2px;}
+.model-pick-card{background:var(--surface2);border:1px solid var(--border);border-radius:12px;padding:14px;cursor:pointer;transition:all .2s;position:relative;}
+.model-pick-card:hover{border-color:rgba(108,99,255,.4);}
+.model-pick-card.selected{border-color:var(--accent);background:rgba(108,99,255,.12);}
+.model-pick-card.selected::after{content:'✓';position:absolute;top:10px;right:10px;width:20px;height:20px;border-radius:50%;background:var(--accent);color:#fff;font-size:.7rem;display:flex;align-items:center;justify-content:center;}
+.mpick-icon{font-size:1.3rem;margin-bottom:5px;}
+.mpick-name{font-family:'Syne',sans-serif;font-size:.83rem;font-weight:700;line-height:1.3;}
+.mpick-company{font-size:.7rem;color:var(--text-muted);margin-top:2px;}
+
+.selected-tray{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:1rem;min-height:40px;align-items:center;}
+.tray-chip{display:flex;align-items:center;gap:8px;background:rgba(108,99,255,.15);border:1px solid rgba(108,99,255,.3);border-radius:100px;padding:5px 8px 5px 14px;font-size:.8rem;color:#a09fff;}
+.tray-chip button{width:20px;height:20px;border-radius:50%;background:rgba(108,99,255,.3);border:none;color:#c0bbff;font-size:.75rem;cursor:pointer;display:flex;align-items:center;justify-content:center;line-height:1;}
+.tray-hint{font-size:.82rem;color:var(--text-muted);}
+.compare-run-btn{background:linear-gradient(135deg,#6c63ff,#5a52e0);color:#fff;border:none;border-radius:12px;padding:13px 34px;font-size:.95rem;font-weight:500;cursor:pointer;transition:transform .2s,box-shadow .2s,opacity .2s;font-family:'DM Sans',sans-serif;box-shadow:0 0 22px rgba(108,99,255,.3);}
+.compare-run-btn:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 8px 32px rgba(108,99,255,.5);}
+.compare-run-btn:disabled{opacity:.4;cursor:not-allowed;}
+
+/* COMPARE TABLE */
+.compare-table-wrap{margin-top:2rem;overflow-x:auto;border-radius:16px;border:1px solid var(--border);}
+.compare-table{width:100%;border-collapse:collapse;min-width:500px;}
+.compare-table th{background:var(--surface2);padding:16px 18px;font-family:'Syne',sans-serif;font-size:.82rem;font-weight:700;text-align:left;border-bottom:2px solid var(--border);}
+.compare-table th:first-child{width:140px;}
+.compare-table td{padding:13px 18px;border-bottom:1px solid rgba(255,255,255,.04);font-size:.86rem;vertical-align:top;}
+.compare-table tr:last-child td{border-bottom:none;}
+.compare-table tr:hover td{background:rgba(255,255,255,.015);}
+.row-label{color:var(--text-muted);font-size:.75rem;font-weight:600;text-transform:uppercase;letter-spacing:.07em;}
+.model-head{display:flex;align-items:center;gap:10px;}
+.cth-icon{font-size:1.4rem;}
+.cth-name{font-family:'Syne',sans-serif;font-size:.88rem;font-weight:700;}
+.cth-co{font-size:.73rem;color:var(--text-muted);font-weight:400;}
+
+::-webkit-scrollbar{width:6px;height:6px;}
+::-webkit-scrollbar-track{background:transparent;}
+::-webkit-scrollbar-thumb{background:rgba(255,255,255,.1);border-radius:3px;}
+
+footer{border-top:1px solid var(--border);padding:40px 24px;text-align:center;color:var(--text-muted);font-size:.85rem;}
+
+@media(max-width:768px){
+  nav{padding:12px 16px;}
+  .compare-inner,.modal{padding:20px 16px;}
+  .detail-modal{padding:20px 16px;}
+  .detail-grid{grid-template-columns:1fr;}
+  .companies-grid{grid-template-columns:1fr;}
+  .uc-input{padding:16px 100px 16px 48px;}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo"><div class="orb-small"></div>AI <span>Universe</span></div>
+  <div class="nav-links">
+    <a href="#companies">Companies</a>
+    <button class="nav-compare" onclick="openCompare()">⚡ Compare Models</button>
+  </div>
+</nav>
+
+<section id="hero">
+  <div class="hero-orbs">
+    <div class="orb orb1"></div><div class="orb orb2"></div><div class="orb orb3"></div>
+  </div>
+  <div class="hero-badge"><span class="dot"></span> The Intelligence Landscape 2025–2026</div>
+  <h1 class="hero-title">Every AI<br><span class="line2">Company &amp; Offering</span></h1>
+  <p class="hero-sub">Explore models, APIs, products and services from the world's leading AI companies — all in one place.</p>
+  <div class="hero-cta">
+    <button class="btn-primary" onclick="document.getElementById('companies').scrollIntoView({behavior:'smooth'})">Explore the Universe</button>
+    <button class="btn-ghost" onclick="openCompare()">⚡ Compare Models</button>
+  </div>
+  <div class="hero-stats">
+    <div class="stat"><div class="stat-num" style="color:#6c63ff">9</div><div class="stat-label">AI Companies</div></div>
+    <div class="stat"><div class="stat-num" style="color:#00d4aa">65+</div><div class="stat-label">Offerings</div></div>
+    <div class="stat"><div class="stat-num" style="color:#f5c842">∞</div><div class="stat-label">Possibilities</div></div>
+  </div>
+</section>
+
+<div class="ticker-wrap"><div class="ticker">
+  Claude 3.7 Sonnet &nbsp;·&nbsp; GPT-4o &nbsp;·&nbsp; Gemini 2.0 Flash &nbsp;·&nbsp; Llama 3.3 &nbsp;·&nbsp; Mistral Large 2 &nbsp;·&nbsp; Grok 3 &nbsp;·&nbsp; Command R+ &nbsp;·&nbsp; Nova Pro &nbsp;·&nbsp; o3-mini &nbsp;·&nbsp; Phi-4 &nbsp;·&nbsp; Microsoft 365 Copilot &nbsp;·&nbsp; Azure OpenAI &nbsp;·&nbsp; GitHub Copilot &nbsp;·&nbsp; Gemini 1.5 Pro &nbsp;·&nbsp; DALL·E 3 &nbsp;·&nbsp; Sora &nbsp;·&nbsp; AlphaFold 3 &nbsp;·&nbsp; Codestral &nbsp;·&nbsp; Amazon Nova &nbsp;·&nbsp; Code Llama &nbsp;&nbsp;&nbsp;
+  Claude 3.7 Sonnet &nbsp;·&nbsp; GPT-4o &nbsp;·&nbsp; Gemini 2.0 Flash &nbsp;·&nbsp; Llama 3.3 &nbsp;·&nbsp; Mistral Large 2 &nbsp;·&nbsp; Grok 3 &nbsp;·&nbsp; Command R+ &nbsp;·&nbsp; Nova Pro &nbsp;·&nbsp; o3-mini &nbsp;·&nbsp; Phi-4 &nbsp;·&nbsp; Microsoft 365 Copilot &nbsp;·&nbsp; Azure OpenAI &nbsp;·&nbsp; GitHub Copilot &nbsp;·&nbsp; Gemini 1.5 Pro &nbsp;·&nbsp; DALL·E 3 &nbsp;·&nbsp; Sora &nbsp;·&nbsp; AlphaFold 3 &nbsp;·&nbsp; Codestral &nbsp;·&nbsp; Amazon Nova &nbsp;·&nbsp; Code Llama &nbsp;&nbsp;&nbsp;
+</div></div>
+
+<section class="section" id="companies">
+  <div style="max-width:1400px;margin:auto;">
+    <div style="text-align:center;margin-bottom:3rem;">
+      <div class="section-label">Landscape</div>
+      <h2 class="section-title">The Leading <em>AI Companies</em></h2>
+      <p style="color:var(--text-muted);margin-top:1rem;max-width:500px;margin-left:auto;margin-right:auto;line-height:1.7;font-size:.95rem;">Click any company card to explore their full suite of models, APIs, tools and services.</p>
+    </div>
+    <div class="search-wrap">
+      <span class="search-icon">🔍</span>
+      <input class="search-inp" id="searchInp" type="text" placeholder="Search companies or offerings…" oninput="renderGrid()">
+    </div>
+    <div class="categories">
+      <button class="cat-btn active" data-cat="all" onclick="setCat(this,'all')">All Companies</button>
+      <button class="cat-btn" data-cat="models" onclick="setCat(this,'models')">Foundation Models</button>
+      <button class="cat-btn" data-cat="api" onclick="setCat(this,'api')">APIs &amp; Cloud</button>
+      <button class="cat-btn" data-cat="products" onclick="setCat(this,'products')">Consumer Products</button>
+      <button class="cat-btn" data-cat="open" onclick="setCat(this,'open')">Open Source</button>
+    </div>
+    <div class="companies-grid" id="companiesGrid"></div>
+  </div>
+</section>
+
+<footer>
+  <p>AI Universe — A comprehensive guide to the global AI landscape &nbsp;·&nbsp; Updated 2026</p>
+  <p style="margin-top:6px;font-size:.78rem;">Pricing and features may change. Always verify with official documentation.</p>
+</footer>
+
+<div class="modal-overlay" id="companyModal">
+  <div class="modal" id="modalContent"></div>
+</div>
+
+<div class="detail-overlay" id="detailOverlay">
+  <div class="detail-modal" id="detailContent"></div>
+</div>
+
+<div class="compare-overlay" id="compareOverlay">
+  <div class="compare-inner">
+    <div class="compare-header">
+      <div>
+        <div class="compare-title">⚡ Model Comparator</div>
+        <div class="compare-sub">Find the best model for your use case · or compare models side by side</div>
+      </div>
+      <button class="compare-close" onclick="closeCompare()">✕</button>
+    </div>
+    <div class="compare-modes">
+      <button class="mode-tab active" id="tabUC" onclick="switchMode('usecase')">🎯 Use Case Matcher</button>
+      <button class="mode-tab" id="tabM" onclick="switchMode('manual')">⚖️ Side-by-Side Compare</button>
+    </div>
+
+    <!-- MODE 1 -->
+    <div id="mode-usecase">
+      <div class="uc-search-wrap">
+        <span class="uc-search-icon">💬</span>
+        <input class="uc-input" id="ucInput" type="text" placeholder="Describe your use case… e.g. 'Build a customer support chatbot with RAG'">
+        <button class="uc-run-btn" onclick="runUseCaseMatcher()">Find Models →</button>
+      </div>
+      <div class="uc-suggestions">
+        <span style="font-size:.78rem;color:var(--text-muted);margin-right:4px;align-self:center">Try:</span>
+        <span class="uc-chip" onclick="ucQuick('Build a coding assistant plugin for my IDE')">IDE coding assistant</span>
+        <span class="uc-chip" onclick="ucQuick('Real-time customer support chatbot')">Customer support bot</span>
+        <span class="uc-chip" onclick="ucQuick('Analyze and summarize large legal documents')">Legal document analysis</span>
+        <span class="uc-chip" onclick="ucQuick('Generate marketing images from product descriptions')">Marketing image gen</span>
+        <span class="uc-chip" onclick="ucQuick('Fine-tune a model on private data on-premise for privacy')">On-premise fine-tuning</span>
+        <span class="uc-chip" onclick="ucQuick('Complex math and science research reasoning tasks')">Math &amp; science research</span>
+        <span class="uc-chip" onclick="ucQuick('Transcribe and summarize meeting recordings automatically')">Meeting transcription</span>
+        <span class="uc-chip" onclick="ucQuick('RAG pipeline for enterprise knowledge base search')">Enterprise RAG</span>
+      </div>
+      <div class="uc-results" id="ucResults"></div>
+    </div>
+
+    <!-- MODE 2 -->
+    <div id="mode-manual" style="display:none">
+      <div class="manual-step">
+        <div class="manual-step-title"><span class="step-num">1</span> Pick models to compare <span style="font-size:.8rem;color:var(--text-muted);font-weight:400">(select 2–4)</span></div>
+        <div class="selected-tray" id="selectedTray"><span class="tray-hint">No models selected yet</span></div>
+        <div class="model-picker-grid" id="modelPickerGrid"></div>
+      </div>
+      <div class="manual-step">
+        <div class="manual-step-title"><span class="step-num">2</span> Run comparison</div>
+        <button class="compare-run-btn" id="compareRunBtn" onclick="runManualCompare()" disabled>Compare Selected Models</button>
+      </div>
+      <div id="compareTableWrap"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+const COMPANIES=[{id:'anthropic',name:'Anthropic',tagline:'AI Safety Company',logo:'🔮',color:'#d97b4f',categories:['models','api','products'],desc:'Founded in 2021 by former OpenAI researchers, Anthropic focuses on AI safety research and building reliable, interpretable AI systems. The Claude family is known for nuanced reasoning, long context, and strong ethical alignment.',stats:{founded:'2021',hq:'San Francisco',valuation:'$61B'},tags:['Safety-focused','Long Context','Constitutional AI','Frontier Models'],offerings:[{id:'claude37',name:'Claude 3.7 Sonnet',icon:'✦',type:'Flagship Model',color:'#d97b4f',version:'claude-3-7-sonnet-20250219',summary:"Most intelligent Claude with Extended Thinking & hybrid reasoning mode.",useCases:['Complex reasoning','Code generation','Research synthesis','Agentic tasks','Creative writing'],pricing:{input:'$3/M tokens',output:'$15/M tokens',free:'Limited via Claude.ai'},bestFor:'Deep reasoning, nuanced analysis, and reliable code. Extended Thinking for math/logic.',projects:['AI Research Assistant','Autonomous Code Reviewer','Legal Analyzer','Advanced Chatbot'],comingSoon:['Enhanced tool use','300K+ context','Better multimodal'],funFact:"Extended Thinking shows step-by-step reasoning that can be toggled per request.",tags:['reasoning','code','long-context','agentic','writing','research']},{id:'claudehaiku',name:'Claude 3.5 Haiku',icon:'◇',type:'Fast Model',color:'#e8956a',version:'claude-3-5-haiku-20241022',summary:'Fastest and most affordable Claude model for high-volume tasks.',useCases:['Customer support','Content moderation','Quick summaries','Real-time apps'],pricing:{input:'$0.80/M tokens',output:'$4/M tokens',free:'Limited'},bestFor:'High throughput applications needing speed over maximum intelligence.',projects:['Customer Service Bot','Content Moderation','Real-time Translator','Email Auto-responder'],comingSoon:['Lower latency','Batch discounts'],funFact:'Faster than all Claude 3 models while matching Claude 3 Sonnet on many benchmarks.',tags:['fast','cheap','customer-support','summarization','moderation']},{id:'claudeapi',name:'Claude API',icon:'⟨⟩',type:'API Platform',color:'#a0522d',version:'v1 — Messages API',summary:'Full REST API with streaming, vision, tools, and 200K token context.',useCases:['Build AI products','Agent workflows','Vision tasks','Document processing'],pricing:{input:'Varies by model',output:'Varies by model',free:'$5 credit on sign-up'},bestFor:'Developers building production AI applications requiring reliability and safety.',projects:['AI SaaS Products','Document Intelligence','Multi-agent Systems','RAG Apps'],comingSoon:['Computer Use GA','Files API','Expanded tools'],funFact:'200K context = enough for a 150,000-word novel in a single prompt.',tags:['api','developer','rag','agentic','vision']},{id:'claudeai',name:'Claude.ai',icon:'💬',type:'Consumer Product',color:'#c8773f',version:'Web + iOS + Android',summary:'Direct chat interface with Projects, memory, artifacts, and research features.',useCases:['Personal productivity','Writing','Coding','Data analysis','Research'],pricing:{input:'Free tier',output:'Pro: $20/mo, Team: $25/user/mo',free:'Yes'},bestFor:'Individuals and teams needing powerful AI without API setup.',projects:['Knowledge Base','Team Writing Tool','Code Copilot','Research Summaries'],comingSoon:['Enhanced memory','Desktop app','Voice mode'],funFact:'Artifacts lets Claude generate living documents and interactive apps directly in chat.',tags:['consumer','writing','productivity','no-code','research']}]},{id:'openai',name:'OpenAI',tagline:'Building AGI for humanity',logo:'🤖',color:'#74aa9c',categories:['models','api','products'],desc:"The company that ignited the generative AI revolution. OpenAI develops frontier models and consumer products, targeting artificial general intelligence with safety in mind.",stats:{founded:'2015',hq:'San Francisco',valuation:'$157B'},tags:['GPT-4o','ChatGPT','DALL·E 3','Sora','Frontier AGI'],offerings:[{id:'gpt4o',name:'GPT-4o',icon:'🧠',type:'Flagship Model',color:'#74aa9c',version:'gpt-4o-2024-11-20',summary:'Multimodal model natively handling text, images, audio with blazing speed.',useCases:['Voice assistants','Vision tasks','Code generation','Real-time reasoning','Support'],pricing:{input:'$2.50/M tokens',output:'$10/M tokens',free:'Via ChatGPT free tier'},bestFor:'Multimodal applications, voice AI, and cost-effective frontier intelligence.',projects:['Voice AI Companion','Visual Q&A','Realtime Translator','Multimodal Search'],comingSoon:['GPT-5','Better video understanding','Reasoning improvements'],funFact:'GPT-4o ("omni") processes text, audio and images natively.',tags:['multimodal','vision','voice','code','fast']},{id:'o3mini',name:'o3-mini',icon:'🔬',type:'Reasoning Model',color:'#5a9080',version:'o3-mini-2025-01-31',summary:"OpenAI's powerful reasoning model using chain-of-thought for science and math.",useCases:['Competition math','Scientific research','Complex code','PhD-level QA'],pricing:{input:'$1.10/M tokens',output:'$4.40/M tokens',free:'Limited'},bestFor:'STEM tasks, coding competitions, and deliberate step-by-step reasoning.',projects:['Math Tutor','Research Analyzer','Competitive Programming AI','Theorem Prover'],comingSoon:['o3 full release','o4 series','Real-time reasoning mode'],funFact:'o3 scored 88% on ARC-AGI, a benchmark previously considered very hard for AI.',tags:['reasoning','math','science','code','research']},{id:'chatgpt',name:'ChatGPT',icon:'💬',type:'Consumer Product',color:'#4a8a7a',version:'ChatGPT 4o — Web, iOS, Android',summary:"World's most used AI chatbot with GPT-4o, plugins, memory, and custom GPTs.",useCases:['General Q&A','Writing','Coding','Research','Image generation','Voice'],pricing:{input:'Free',output:'Plus: $20/mo, Pro: $200/mo',free:'Yes'},bestFor:'General-purpose AI assistance for consumers and professionals.',projects:['Personal AI Assistant','Learning Companion','Writing Coach','Code Debugger'],comingSoon:['Advanced voice','Better memory','Agent features'],funFact:'ChatGPT reached 100M users in 2 months — fastest app in history.',tags:['consumer','writing','coding','research','voice','no-code']},{id:'dalle3',name:'DALL·E 3',icon:'🎨',type:'Image Generation',color:'#6a9a8c',version:'DALL·E 3',summary:'State-of-the-art text-to-image generation with photorealism and prompt fidelity.',useCases:['Marketing visuals','Art creation','Product mockups','UI concepts','Illustrations'],pricing:{input:'$0.040/1024×1024',output:'Varies by quality',free:'Via ChatGPT free'},bestFor:'Creative professionals needing high-quality images from natural language.',projects:['AI Art Studio','Marketing Content Gen','E-commerce Images','NFT Generator'],comingSoon:['DALL·E 4','Video support','Style consistency'],funFact:'Trained to refuse recreating exact artist styles — a key copyright safeguard.',tags:['image-generation','creative','marketing','design']},{id:'whisper',name:'Whisper / TTS',icon:'🎙',type:'Audio AI',color:'#3a7a6a',version:'Whisper v3, TTS-1-HD',summary:'Open-source speech-to-text and text-to-speech with multilingual support.',useCases:['Transcription','Subtitles','Voice apps','Accessibility','Podcasts'],pricing:{input:'$0.006/min',output:'$15/M chars (TTS-1-HD)',free:'Whisper open source'},bestFor:'Voice applications needing accurate transcription in 100+ languages.',projects:['Meeting Transcription','Podcast Subtitles','Voice Accessibility App','Multilingual Transcriber'],comingSoon:['Real-time streaming GA','Better diarization'],funFact:'Whisper trained on 680,000 hours of multilingual audio.',tags:['audio','transcription','voice','accessibility','multilingual']},{id:'sora',name:'Sora',icon:'🎬',type:'Video Generation',color:'#74aa9c',version:'Sora — via ChatGPT Plus/Pro',summary:'Text-to-video generation producing cinematic, minute-long videos from prompts.',useCases:['Video creation','Film prototyping','Ad creation','Education','Animation'],pricing:{input:'Included in ChatGPT Plus/Pro',output:'ChatGPT Pro: $200/mo',free:'No'},bestFor:'Creators and marketers needing AI-generated video without filming.',projects:['AI Film Studio','Ad Creative Gen','Educational Video Maker','Music Video Creator'],comingSoon:['Longer video','4K output','Physics improvements','API access'],funFact:'Sora simulates physics and spatial reasoning — not just frame interpolation.',tags:['video-generation','creative','marketing','animation']}]},{id:'microsoft',name:'Microsoft AI',tagline:'AI for everyone, on every platform',logo:'🪟',color:'#00a4ef',categories:['models','api','products'],desc:"Microsoft has deeply integrated AI across its entire product suite via its $13B partnership with OpenAI and its own Azure AI infrastructure. From Copilot in Office to Azure OpenAI Service, Microsoft is the dominant AI deployment platform for enterprise.",stats:{founded:'1975',hq:'Redmond, WA',valuation:'~$3T'},tags:['M365 Copilot','Azure OpenAI','GitHub Copilot','Phi-4','Enterprise AI'],offerings:[{id:'copilot365',name:'M365 Copilot',icon:'📎',type:'Productivity AI',color:'#00a4ef',version:'Microsoft 365 Copilot 2025',summary:'AI assistant embedded across Word, Excel, PowerPoint, Outlook, Teams and more.',useCases:['Document drafting','Email summarization','Meeting notes','Excel data analysis','Presentation generation'],pricing:{input:'$30/user/month',output:'Included',free:'Limited via Copilot.microsoft.com'},bestFor:'Enterprise employees wanting AI woven into existing Microsoft 365 workflows.',projects:['Automated Meeting Minutes','Smart Email Triage','AI-generated Presentations','Excel Insights Dashboard'],comingSoon:['Copilot agents in Teams','Deeper SharePoint integration','Custom Copilot Studio bots'],funFact:'M365 Copilot processes over 30 different data signals to personalize responses to each user.',tags:['productivity','enterprise','no-code','office','email','writing']},{id:'azureopenai',name:'Azure OpenAI Service',icon:'⚙',type:'Enterprise API',color:'#0078d4',version:'GPT-4o, o3-mini, DALL·E 3 on Azure',summary:'OpenAI models on Azure with enterprise compliance, VNet support, and data residency.',useCases:['Enterprise AI apps','Secure API deployment','Regulated industry AI','Private model access'],pricing:{input:'Same as OpenAI API pricing',output:'+ Azure infrastructure costs',free:'$200 Azure credit'},bestFor:'Enterprises needing OpenAI quality with Azure compliance and data sovereignty.',projects:['Secure Enterprise Chatbot','Compliant Document AI','Private Search Copilot','HR AI Assistant'],comingSoon:['GPT-5 on Azure','Better fine-tuning','EU data residency'],funFact:'Azure OpenAI includes content filtering, abuse monitoring and SLAs not in the raw OpenAI API.',tags:['api','enterprise','cloud','compliance','security','gpt-4o']},{id:'githubcopilot',name:'GitHub Copilot',icon:'🐙',type:'Developer Tool',color:'#6e40c9',version:'GitHub Copilot Enterprise 2025',summary:'AI pair programmer with code completion, chat, PR reviews, and multi-model support.',useCases:['Code completion','PR summaries','Bug fixing','Test generation','Code explanation'],pricing:{input:'Individual: $10/mo',output:'Business: $19/user/mo, Enterprise: $39/user/mo',free:'Free for students/OSS'},bestFor:'Software developers wanting AI assistance in their IDE and GitHub workflow.',projects:['AI-Assisted Dev Platform','Automated PR Review','Test Suite Generator','Legacy Code Modernizer'],comingSoon:['Multi-model choice (Claude, Gemini)','Copilot Workspace GA','Better workspace context'],funFact:'GitHub Copilot is used by 1.8M+ developers — accounting for ~46% of code in active repos.',tags:['code','developer','ide','open-source','coding']},{id:'phi4',name:'Phi-4',icon:'φ',type:'Small Language Model',color:'#00b4d8',version:'Phi-4 — Dec 2024',summary:"Microsoft's 14B parameter SLM that outperforms models 3x its size on reasoning.",useCases:['On-device AI','Cost-efficient inference','Education','Embedded AI','Low-latency'],pricing:{input:'Free via Azure AI Foundry',output:'Open weights available',free:'Yes — open weights'},bestFor:'Teams needing powerful AI on constrained hardware or tight budgets.',projects:['On-device Assistant','Offline AI Tool','Educational Tutor','Edge AI Application'],comingSoon:['Phi-4-mini','Phi-4 multimodal','Better code variant'],funFact:'Phi-4 beats GPT-4o mini on several math and science benchmarks despite being much smaller.',tags:['small-model','on-device','open-source','fast','cheap','reasoning']},{id:'bingai',name:'Microsoft Copilot',icon:'🔍',type:'Consumer AI',color:'#0078d4',version:'Microsoft Copilot — Web & Mobile',summary:"Microsoft's consumer AI assistant powered by GPT-4o with web search, image gen, and more.",useCases:['Web search','Research','Writing assistance','Image generation','Daily tasks'],pricing:{input:'Free',output:'Copilot Pro: $20/mo',free:'Yes — generous'},bestFor:'General consumers wanting a powerful, search-integrated AI assistant.',projects:['Smart Research Tool','AI Writing Assistant','Image Creator','Daily Productivity AI'],comingSoon:['Better personalization','Voice improvements','More integrations'],funFact:'Microsoft Copilot has access to real-time Bing search — giving it up-to-the-minute information.',tags:['consumer','research','writing','image-generation','web-search','no-code']},{id:'azureaisearch',name:'Azure AI Search',icon:'🔎',type:'Enterprise Search',color:'#0078d4',version:'Azure AI Search 2025',summary:'Enterprise vector + hybrid search with built-in AI enrichment for RAG pipelines.',useCases:['RAG applications','Enterprise search','Document indexing','Knowledge bases','Semantic search'],pricing:{input:'From $0.10/hour (Basic)',output:'Scales with index size',free:'Free tier available'},bestFor:'Enterprises building production RAG systems needing scalable, compliant vector search.',projects:['Enterprise Knowledge Search','RAG-powered Chatbot','Document Discovery','Semantic HR Search'],comingSoon:['Integrated chunking','Better reranking','GraphRAG integration'],funFact:'Azure AI Search supports hybrid search combining vector similarity and keyword search with RRF.',tags:['enterprise','rag','search','api','vector-database']}]},{id:'google',name:'Google DeepMind',tagline:'Solve intelligence, benefit humanity',logo:'🌐',color:'#4285f4',categories:['models','api','products'],desc:'Google DeepMind combines Google Brain and DeepMind to create some of the most capable AI systems. Gemini is their frontier multimodal model integrated across Google products and Vertex AI.',stats:{founded:'1998 / 2023',hq:'London & Mountain View',valuation:'Part of Alphabet'},tags:['Gemini 2.0','Vertex AI','NotebookLM','AlphaFold','Multimodal'],offerings:[{id:'gemini20flash',name:'Gemini 2.0 Flash',icon:'⚡',type:'Fast Flagship',color:'#4285f4',version:'gemini-2.0-flash',summary:"Google's fastest production model with 1M token context and native multimodal output.",useCases:['Real-time apps','Document processing','Vision tasks','Agent workflows','Code'],pricing:{input:'$0.10/M tokens',output:'$0.40/M tokens',free:'Via AI Studio free tier'},bestFor:'Speed-critical apps needing long context and multimodal capabilities.',projects:['Document Intelligence','Real-time Vision App','Multimodal Search','AI Agent Platform'],comingSoon:['Gemini 2.0 Pro','Flash 2 better reasoning'],funFact:'Gemini 2.0 Flash natively generates audio and images — not just processing them.',tags:['fast','multimodal','long-context','vision','agentic']},{id:'gemini15pro',name:'Gemini 1.5 Pro',icon:'💎',type:'Premium Model',color:'#3367d6',version:'gemini-1.5-pro-002',summary:'Up to 2 million token context — the longest of any production model.',useCases:['Entire codebases','Long document analysis','Video understanding','Multi-hour audio'],pricing:{input:'$1.25/M tokens',output:'$5/M tokens',free:'Via AI Studio'},bestFor:'Full-book, full-codebase, or multi-hour video analysis in one shot.',projects:['Full Codebase Analyzer','Long Legal Doc Tool','Video Q&A','Research Paper Suite'],comingSoon:['Gemini 2.0 Pro','Better instruction following'],funFact:'2M context = ~1500 pages of text, 11 hours of audio, or 1 hour of video.',tags:['long-context','research','code','video','document-analysis']},{id:'notebooklm',name:'NotebookLM',icon:'📓',type:'Consumer Product',color:'#5394f4',version:'NotebookLM Plus',summary:'AI notebook that reasons over your documents, creates audio summaries and mindmaps.',useCases:['Research','Study notes','Document Q&A','Podcast generation','Team knowledge base'],pricing:{input:'Free',output:'Plus: Workspace add-on',free:'Yes'},bestFor:'Researchers, students synthesizing large document sets.',projects:['Research Assistant','Study Guide','Audio Podcast from Docs','Corporate Knowledge Base'],comingSoon:['More source types','Collaboration features'],funFact:'Audio Overview creates a surprisingly natural two-host podcast from any document.',tags:['research','documents','no-code','productivity','consumer']},{id:'vertexai',name:'Vertex AI',icon:'☁',type:'Cloud AI Platform',color:'#4285f4',version:'Google Cloud Vertex AI',summary:'Unified MLOps platform to build, deploy, and scale AI models including Gemini APIs.',useCases:['Enterprise AI','MLOps','Fine-tuning','Model deployment','Vector search'],pricing:{input:'Pay-per-use + GCP pricing',output:'Enterprise contracts',free:'$300 GCP trial'},bestFor:'Enterprises wanting Google-grade AI infrastructure with compliance and scale.',projects:['Enterprise RAG','AI Search','Recommendation System','Fraud Detection'],comingSoon:['Gemini 2.0 native','Better AutoML','Multimodal pipelines'],funFact:'Vertex AI hosts 100+ third-party models including Llama and Mistral.',tags:['api','enterprise','cloud','mlops','fine-tuning']},{id:'alphafold',name:'AlphaFold 3',icon:'🧬',type:'Scientific AI',color:'#1a73e8',version:'AlphaFold 3 (2024)',summary:'Revolutionary AI predicting protein, DNA, RNA and molecular structures with atomic accuracy.',useCases:['Drug discovery','Protein engineering','Vaccine development','Materials science'],pricing:{input:'Free via AlphaFold Server',output:'Enterprise: custom',free:'Yes — research'},bestFor:'Life sciences researchers needing structural biology predictions.',projects:['Drug Discovery Pipeline','Protein Design','Vaccine Target Finder','Materials Discovery'],comingSoon:['AlphaFold API commercial','Better docking','Lab automation'],funFact:'AlphaFold has predicted structures for 200M+ proteins — nearly all known proteins on Earth.',tags:['science','research','biotech','drug-discovery']}]},{id:'meta',name:'Meta AI',tagline:'Open-source intelligence for everyone',logo:'🦙',color:'#0668e1',categories:['models','open'],desc:"Meta's AI division democratizes AI through open-source releases. Llama has become the most widely deployed open-weight model family, powering thousands of fine-tunes worldwide.",stats:{founded:'2013 (FAIR)',hq:'Menlo Park',valuation:'Part of Meta'},tags:['Llama 3.3','Open Source','FAIR','Code Llama','Open Weights'],offerings:[{id:'llama33',name:'Llama 3.3 70B',icon:'🦙',type:'Open-Weight Model',color:'#0668e1',version:'Llama 3.3 — Dec 2024',summary:'State-of-the-art open-weight model rivaling GPT-4 class at fraction of cost.',useCases:['Self-hosted AI','Fine-tuning','Research','Production inference','Edge deployment'],pricing:{input:'Free to download',output:'Inference costs only',free:'Completely free'},bestFor:'Teams wanting frontier-class AI with full control, privacy, and no API costs.',projects:['Private AI Deployment','Custom Fine-tuned Assistant','Research Platform','On-prem Enterprise AI'],comingSoon:['Llama 4 multimodal','Better code model','128K+ context'],funFact:'Llama 3.3 70B matches or beats GPT-4o mini on many benchmarks while being fully free.',tags:['open-source','self-hosted','fine-tuning','privacy','cheap']},{id:'llama3vision',name:'Llama 3.2 Vision',icon:'👁',type:'Multimodal Model',color:'#1578f1',version:'Llama 3.2 90B Vision',summary:'Open multimodal model analyzing images and text, deployable on your own hardware.',useCases:['Image Q&A','OCR','Chart analysis','Medical imaging','Product recognition'],pricing:{input:'Free',output:'Inference only',free:'Completely free'},bestFor:'Privacy-sensitive vision tasks needing on-premise deployment.',projects:['Medical Image Analyzer','Receipt Scanner','Chart Extractor','Visual Inventory'],comingSoon:['Llama 4 with native video','Better spatial understanding'],funFact:'Llama 3.2 Vision 11B runs on a MacBook Pro M3 — making local vision AI accessible.',tags:['vision','open-source','multimodal','on-device','privacy']},{id:'codellama',name:'Code Llama',icon:'💻',type:'Code Model',color:'#0558d1',version:'Code Llama 70B',summary:'Specialized open-source coding model trained on 500B+ tokens of code.',useCases:['Code completion','Code generation','Debugging','Infill','Code explanation'],pricing:{input:'Free',output:'Inference only',free:'Completely free'},bestFor:'Developers wanting a self-hosted GitHub Copilot alternative.',projects:['Self-hosted Code Copilot','Automated Code Review','Legacy Documenter','Bug Finder'],comingSoon:['Code Llama 4','Better multi-file context'],funFact:'Code Llama 70B outscores GPT-3.5 Turbo on HumanEval coding benchmark.',tags:['code','open-source','developer','free','self-hosted']}]},{id:'mistral',name:'Mistral AI',tagline:'Frontier AI, made in Europe',logo:'💨',color:'#f97316',categories:['models','api','open'],desc:'Paris-based Mistral delivers efficient, powerful models with a European perspective on AI governance. Known for punching above their weight class with open-source and commercial offerings.',stats:{founded:'2023',hq:'Paris',valuation:'~$6B'},tags:['Mixtral','Le Chat','Codestral','European AI','Efficient'],offerings:[{id:'mistrallarge',name:'Mistral Large 2',icon:'🌬',type:'Flagship Model',color:'#f97316',version:'mistral-large-2407',summary:'128K context, 123B parameter model rivaling GPT-4 at a fraction of the cost.',useCases:['Enterprise apps','Complex reasoning','Multilingual','Code generation'],pricing:{input:'$2/M tokens',output:'$6/M tokens',free:'Via Le Chat'},bestFor:'Cost-effective frontier intelligence with European data sovereignty.',projects:['EU-compliant AI','Multilingual Enterprise Bot','Legal Document AI','Research Synthesizer'],comingSoon:['Mistral Large 3','Better reasoning','Extended context'],funFact:'Mistral AI reached unicorn status in just 7 months after founding.',tags:['reasoning','code','multilingual','european','cheap']},{id:'mixtral',name:'Mixtral 8x22B',icon:'⚡',type:'Open MoE Model',color:'#e06010',version:'Mixtral 8x22B Instruct',summary:'Mixture-of-Experts open model activating only 39B parameters per token for efficiency.',useCases:['Cost-efficient inference','Self-hosting','Research','Fine-tuning'],pricing:{input:'Free download',output:'Inference costs only',free:'Free open weights'},bestFor:'GPT-4 class quality with open-source flexibility and MoE efficiency.',projects:['High-Throughput Server','Fine-tuned Expert','Research Platform','Cost-efficient Bot'],comingSoon:['Mixtral 8x25B','Better code variant'],funFact:"Mixtral's MoE uses only 2 of 8 experts per token — high quality at low compute.",tags:['open-source','fast','cheap','fine-tuning','self-hosted']},{id:'codestral',name:'Codestral',icon:'🖥',type:'Code Model',color:'#f97316',version:'codestral-2405',summary:"Mistral's specialized 22B code model supporting 80+ languages with 32K context.",useCases:['Code completion','Code generation','Test writing','Documentation','Refactoring'],pricing:{input:'$0.20/M tokens',output:'$0.60/M tokens',free:'Mamba free'},bestFor:'Developers and IDEs needing fast, accurate multi-language code assistance.',projects:['IDE Plugin','Test Generator','Code Docs Tool','Refactoring Assistant'],comingSoon:['Codestral 2 with 128K','Better multi-file understanding'],funFact:'Codestral supports fill-in-the-middle (FIM) — ideal for code completion mid-file.',tags:['code','developer','fast','cheap','ide']}]},{id:'xai',name:'xAI — Grok',tagline:'Understand the universe',logo:'✕',color:'#c8cad8',categories:['models','products'],desc:"Elon Musk's AI company building Grok — with real-time internet access, irreverent personality, and fewer content restrictions. Closely integrated with X (Twitter).",stats:{founded:'2023',hq:'Palo Alto',valuation:'$50B'},tags:['Grok 3','Real-time Web','X Integration','Aurora','Uncensored'],offerings:[{id:'grok3',name:'Grok 3',icon:'✕',type:'Flagship Model',color:'#c8cad8',version:'Grok 3 — Feb 2025',summary:"xAI's most capable model trained on 100K GPUs with real-time web access.",useCases:['Real-time Q&A','Coding','Analysis','Creative writing','Math & science'],pricing:{input:'Via X Premium+ subscription',output:'X Premium+: $16/mo',free:'Limited via X'},bestFor:'X users wanting powerful AI with real-time internet and fewer restrictions.',projects:['Real-time News Analyzer','Social Media Intelligence','Coding Assistant','Financial Research'],comingSoon:['Grok API public access','Grok 3.5','Voice integration'],funFact:'Grok 3 trained on Colossus — 100,000 H100 GPUs built in just 122 days.',tags:['reasoning','real-time','web-search','code','research']},{id:'aurora',name:'Aurora (Image Gen)',icon:'🖼',type:'Image Generation',color:'#a0a2b0',version:'Aurora — via Grok',summary:"xAI's image generation model with fewer content restrictions than peers.",useCases:['Creative imagery','Art generation','Concept visualization','Character design'],pricing:{input:'Included with X Premium',output:'X Premium: $8/mo',free:'Limited'},bestFor:'Users wanting image generation with fewer safety guardrails.',projects:['AI Art Creation','Character Visualization','Concept Art','Social Content'],comingSoon:['Better photorealism','Video generation','API access'],funFact:'Aurora is one of the only major image models with minimal content restrictions.',tags:['image-generation','creative','design']}]},{id:'cohere',name:'Cohere',tagline:'AI for the enterprise',logo:'◎',color:'#39b5e0',categories:['models','api'],desc:'Cohere focuses purely on enterprise AI — offering powerful language models built for business with strong emphasis on RAG, private deployment, and fine-tuning.',stats:{founded:'2019',hq:'Toronto',valuation:'~$5B'},tags:['Command R+','Rerank','Embed','Enterprise RAG','Private Cloud'],offerings:[{id:'commandrplus',name:'Command R+',icon:'⌘',type:'Enterprise Model',color:'#39b5e0',version:'command-r-plus-08-2024',summary:'128K context enterprise model optimized for RAG, tool use, and multi-step reasoning.',useCases:['Enterprise RAG','Document QA','Tool use agents','Multi-step tasks','Support'],pricing:{input:'$2.50/M tokens',output:'$10/M tokens',free:'Trial credits'},bestFor:'Enterprises building RAG pipelines and agentic workflows needing reliability.',projects:['Enterprise Knowledge Base','Support AI','Document Intelligence','Compliance Checker'],comingSoon:['Command R3','Better agentic capabilities'],funFact:'Command R+ was specifically designed for retrieval-augmented generation in 10 languages.',tags:['enterprise','rag','agentic','reasoning','multilingual']},{id:'cohereembed',name:'Embed v3',icon:'📐',type:'Embedding Model',color:'#2a9acd',version:'embed-english-v3.0',summary:'State-of-the-art text and image embeddings for semantic search and clustering.',useCases:['Semantic search','Clustering','Classification','Recommendation','RAG'],pricing:{input:'$0.10/M tokens',output:'N/A',free:'Trial credits'},bestFor:'Teams building semantic search and similarity applications at scale.',projects:['Semantic Search Engine','Content Recommendation','Document Classifier','Image-Text Search'],comingSoon:['Multimodal embed improvements','Better cross-lingual'],funFact:'Embed v3 uses int8 compression reducing storage by 4x with negligible quality loss.',tags:['search','rag','api','vector-database','enterprise']}]},{id:'amazon',name:'Amazon / AWS AI',tagline:'AI for every builder',logo:'📦',color:'#ff9900',categories:['api','models'],desc:'Amazon offers an AI ecosystem via AWS — including Bedrock (multi-model access), Nova (proprietary models), Titan, and SageMaker. AWS is the infrastructure backbone for much of the AI industry.',stats:{founded:'1994 / AWS 2006',hq:'Seattle',valuation:'Part of Amazon'},tags:['Bedrock','Nova Pro','Titan','SageMaker','Multi-model'],offerings:[{id:'bedrocknova',name:'Amazon Nova Pro',icon:'⭐',type:'Frontier Model',color:'#ff9900',version:'amazon.nova-pro-v1:0',summary:"Amazon's most capable proprietary model for complex understanding and generation.",useCases:['Enterprise tasks','Document analysis','Code','Complex reasoning','Multimodal'],pricing:{input:'$0.80/M tokens',output:'$3.20/M tokens',free:'AWS free tier'},bestFor:'AWS-native applications with multi-model access via Bedrock.',projects:['Enterprise AI Assistant','AWS-native Chatbot','Document Pipeline','Multimodal App'],comingSoon:['Nova Pro 2','Better reasoning','Longer context'],funFact:'Nova Pro undercuts most frontier models on price while achieving competitive benchmarks.',tags:['enterprise','aws','cloud','multimodal','cheap']},{id:'sagemaker',name:'Amazon SageMaker',icon:'🔧',type:'ML Platform',color:'#e08800',version:'SageMaker 2025',summary:'End-to-end ML platform for building, training, and deploying models at any scale.',useCases:['Model training','Fine-tuning','Deployment','MLOps','AutoML'],pricing:{input:'Pay per instance-hour',output:'Varies by service',free:'Free tier available'},bestFor:'Data science teams building custom ML workflows with enterprise infrastructure.',projects:['Custom Model Training','AutoML Pipeline','Real-time Prediction Service','MLOps Dashboard'],comingSoon:['Better Bedrock integration','Generative AI Studio improvements'],funFact:'SageMaker hosts 300+ pre-trained models via JumpStart, including Llama and Stable Diffusion.',tags:['enterprise','mlops','fine-tuning','cloud','aws']}]}];
+
+function getAllModels(){const r=[];COMPANIES.forEach(c=>c.offerings.forEach(o=>r.push({...o,companyId:c.id,companyName:c.name,companyColor:c.color})));return r;}
+
+let activeCat='all';
+function setCat(btn,cat){activeCat=cat;document.querySelectorAll('.cat-btn').forEach(b=>b.classList.remove('active'));btn.classList.add('active');renderGrid();}
+
+function renderGrid(){
+  const q=document.getElementById('searchInp').value.toLowerCase();
+  const grid=document.getElementById('companiesGrid');
+  grid.innerHTML='';
+  COMPANIES.filter(c=>{
+    const mc=activeCat==='all'||c.categories.includes(activeCat);
+    const mq=!q||c.name.toLowerCase().includes(q)||c.tags.some(t=>t.toLowerCase().includes(q))||c.offerings.some(o=>o.name.toLowerCase().includes(q));
+    return mc&&mq;
+  }).forEach((c,i)=>{
+    const card=document.createElement('div');
+    card.className='company-card';
+    card.style.setProperty('--card-color',c.color);
+    card.style.animationDelay=(i*.07)+'s';
+    card.innerHTML=`<div class="company-logo-row"><div class="company-logo" style="border-color:${c.color}33;color:${c.color};font-size:1.6rem">${c.logo}</div><div><div class="company-name">${c.name}</div><div class="company-tagline">${c.tagline}</div></div></div><div class="company-desc">${c.desc.slice(0,160)}…</div><div class="company-tags">${c.tags.slice(0,4).map((t,i)=>`<span class="tag${i===0?' highlight':''}">${t}</span>`).join('')}</div><div class="company-meta"><div class="offering-count"><strong>${c.offerings.length}</strong> offerings</div><div class="explore-btn">Explore →</div></div>`;
+    card.addEventListener('click',()=>openCompany(c));
+    grid.appendChild(card);
+  });
+}
+
+function openCompany(c){
+  document.getElementById('modalContent').innerHTML=`<button class="modal-close" onclick="closeCompanyModal()">✕</button><div class="modal-header"><div class="modal-logo" style="color:${c.color};border-color:${c.color}30;font-size:2rem">${c.logo}</div><div><div class="modal-company-name">${c.name}</div><div class="modal-company-tagline">${c.tagline}</div><div style="display:flex;gap:12px;margin-top:8px;font-size:.8rem;color:var(--text-muted)"><span>📍 ${c.stats.hq}</span><span>📅 ${c.stats.founded}</span><span>💰 ${c.stats.valuation}</span></div></div></div><div class="modal-desc">${c.desc}</div><div class="offerings-title">All Offerings <span style="font-size:.8rem;color:var(--text-muted);font-family:'DM Sans'">${c.offerings.length} products &amp; services</span></div><div class="offerings-grid">${c.offerings.map(o=>`<div class="offering-card" style="--offer-color:${o.color}" onclick="openOffering('${c.id}','${o.id}')"><div class="offer-icon">${o.icon}</div><div class="offer-name">${o.name}</div><div class="offer-type">${o.type}</div><div class="offer-summary">${o.summary}</div><div class="offer-version">${o.version}</div></div>`).join('')}</div>`;
+  document.getElementById('companyModal').classList.add('open');
+  document.body.style.overflow='hidden';
+}
+
+function closeCompanyModal(){document.getElementById('companyModal').classList.remove('open');document.body.style.overflow='';}
+
+function openOffering(cId,oId){
+  const c=COMPANIES.find(x=>x.id===cId);const o=c.offerings.find(x=>x.id===oId);
+  document.getElementById('detailContent').innerHTML=`<button class="detail-close" onclick="closeDetailModal()">✕</button><div class="detail-hero"><div class="detail-icon">${o.icon}</div><div><div class="detail-name">${o.name}</div><div class="detail-type" style="color:${o.color}">${o.type} · ${c.name}</div><div class="detail-version-badge">✓ ${o.version}</div></div></div><p style="color:var(--text-muted);line-height:1.7;margin-bottom:1.5rem;font-size:.95rem">${o.summary}</p><div class="detail-grid"><div class="detail-block"><div class="db-label"><span>💰</span>Pricing</div><div class="db-content"><div class="price-highlight">${o.pricing.input}</div><div class="price-sub">Input · ${o.pricing.output} Output</div><div style="margin-top:10px;font-size:.85rem;color:var(--text-muted)">Free tier: <strong style="color:var(--text)">${o.pricing.free}</strong></div></div></div><div class="detail-block"><div class="db-label"><span>🎯</span>Best Used For</div><div class="db-content" style="font-size:.9rem;color:var(--text-muted);line-height:1.65">${o.bestFor}</div></div><div class="detail-block full"><div class="db-label"><span>🔨</span>Use Cases</div><div class="db-content"><ul>${o.useCases.map(u=>`<li>${u}</li>`).join('')}</ul></div></div><div class="detail-block full"><div class="db-label"><span>🚀</span>Projects You Can Build</div><div class="db-content"><div class="projects-list">${o.projects.map(p=>`<span class="project-pill">${p}</span>`).join('')}</div></div></div><div class="detail-block full"><div class="db-label"><span>🔮</span>What's Coming</div><div class="db-content">${o.comingSoon.map(x=>`<div class="coming-tag">⟡ ${x}</div>`).join('')}</div></div><div class="detail-block full" style="background:linear-gradient(135deg,${o.color}15,transparent);border-color:${o.color}30"><div class="db-label"><span>💡</span>Interesting Fact</div><div class="db-content" style="font-size:.93rem;line-height:1.7;font-style:italic;color:var(--text-muted)">${o.funFact}</div></div></div>`;
+  document.getElementById('detailOverlay').classList.add('open');
+}
+function closeDetailModal(){document.getElementById('detailOverlay').classList.remove('open');}
+
+/* ── COMPARE ── */
+let compareMode='usecase',selectedModels=[];
+function openCompare(){document.getElementById('compareOverlay').classList.add('open');document.body.style.overflow='hidden';buildModelPicker();}
+function closeCompare(){document.getElementById('compareOverlay').classList.remove('open');document.body.style.overflow='';}
+function switchMode(m){compareMode=m;document.getElementById('mode-usecase').style.display=m==='usecase'?'block':'none';document.getElementById('mode-manual').style.display=m==='manual'?'block':'none';document.getElementById('tabUC').classList.toggle('active',m==='usecase');document.getElementById('tabM').classList.toggle('active',m==='manual');}
+
+function ucQuick(t){document.getElementById('ucInput').value=t;runUseCaseMatcher();}
+
+function runUseCaseMatcher(){
+  const q=document.getElementById('ucInput').value.trim().toLowerCase();
+  if(!q)return;
+  const kmap={code:['code','coding','developer','ide','copilot','program','debug','test','refactor','github','script'],reasoning:['reason','logic','math','science','research','analysis','complex','chain','think','phd','calcul'],writing:['write','writing','draft','email','document','blog','essay','content','creative','story','copy'],rag:['rag','retrieval','search','knowledge base','document','embedding','vector','enterprise','qa','index'],fast:['fast','quick','real-time','realtime','speed','latency','high volume','cheap','cost','affordable','budget'],vision:['image','vision','photo','picture','visual','see','screenshot','chart','ocr','scan','recognize'],'audio':['audio','voice','speech','transcrib','whisper','meeting','podcast','record','captions'],'video':['video','film','movie','animation','sora','clip','footage'],'image-generation':['generate image','image gen','dall','art','illustration','design','visual','marketing visual','creative image'],privacy:['private','on-premise','on-prem','local','offline','self-host','gdpr','compliance','secure','confidential'],multimodal:['multimodal','multi-modal','image and text','text and image','vision language','multiple modalities'],agentic:['agent','autonomous','multi-step','workflow','automate','pipeline','tool use','agentic'],'long-context':['long','large document','entire codebase','book','lengthy','100k','200k','1m','huge context','long context'],enterprise:['enterprise','business','company','corporate','team','b2b','saas','compliance'],'on-device':['on device','edge','local','offline','mobile','laptop','phone','small model','embedded'],multilingual:['multilingual','translation','translate','language','french','spanish','german','multi-language','international'],'customer-support':['customer support','support bot','chatbot','helpdesk','faq','ticket','service'],'fine-tuning':['fine-tune','finetune','custom model','train','training','domain','speciali'],research:['research','paper','scientific','academic','study','analyze','synthesize','literature'],'open-source':['open source','open weight','free model','self host','llama','mistral','own server','hugging']};
+  const all=getAllModels();
+  const scored=all.map(m=>{
+    let sc=0;const reasons=[];
+    const mtags=(m.tags||[]).map(t=>t.toLowerCase());
+    const mtext=(m.name+' '+m.summary+' '+m.bestFor+' '+m.useCases.join(' ')).toLowerCase();
+    for(const[topic,kws]of Object.entries(kmap)){
+      const qhit=kws.some(k=>q.includes(k));
+      const mhit=mtags.includes(topic)||mtags.includes(topic.replace(/-/g,''))||kws.some(k=>mtext.includes(k));
+      if(qhit&&mhit){sc+=25;const lmap={code:'Great for code generation & debugging',reasoning:'Excellent reasoning capabilities',writing:'Strong writing & editing skills',rag:'Optimized for RAG pipelines',fast:'High speed & low latency',vision:'Built-in vision & image understanding',audio:'Audio transcription support',video:'Video generation capability','image-generation':'Image generation support',privacy:'Privacy-first / on-premise',multimodal:'Native multimodal (text+image+audio)',agentic:'Supports agentic workflows','long-context':'Very long context window',enterprise:'Enterprise-grade features','on-device':'Runs on-device / edge',multilingual:'Strong multilingual support','customer-support':'Ideal for customer support','fine-tuning':'Supports fine-tuning on custom data',research:'Great for research & synthesis','open-source':'Free open-source weights'};if(lmap[topic])reasons.push(lmap[topic]);}
+    }
+    if(q.includes(m.name.toLowerCase()))sc+=40;
+    if(q.includes(m.companyName.toLowerCase()))sc+=20;
+    if((q.includes('cheap')||q.includes('free')||q.includes('budget'))&&mtags.some(t=>['cheap','free','open-source'].includes(t)))sc+=15;
+    return{...m,score:sc,reasons};
+  }).filter(m=>m.score>0).sort((a,b)=>b.score-a.score).slice(0,8);
+
+  const res=document.getElementById('ucResults');
+  if(!scored.length){res.style.display='block';res.innerHTML=`<div style="text-align:center;padding:3rem;color:var(--text-muted)">No strong matches found. Try: "customer chatbot", "generate images", "analyze legal docs".</div>`;return;}
+  const max=scored[0].score;
+  res.style.display='block';
+  res.innerHTML=`<div class="uc-best-label">Best Match for your use case — ${scored[0].name} by ${scored[0].companyName}</div><div class="uc-results-grid">${scored.map((m,i)=>`<div class="uc-model-card${i===0?' best':''}" onclick="openOffering('${m.companyId}','${m.id}')"><div class="uc-model-header"><div class="uc-model-icon">${m.icon}</div><div><div class="uc-model-name">${m.name}</div><div class="uc-model-company" style="color:${m.companyColor}">${m.companyName}</div></div></div><div class="uc-score-bar"><div class="uc-score-fill" style="width:0%" data-w="${Math.round((m.score/max)*100)}%"></div></div><div class="uc-score-label">Match: ${Math.round((m.score/max)*100)}%</div><div style="margin-top:8px">${m.reasons.slice(0,3).map(r=>`<div class="uc-reason">${r}</div>`).join('')}</div><div style="margin-top:10px;font-size:.74rem;color:var(--text-muted)">📦 ${m.pricing.input} input · Click for details</div></div>`).join('')}</div><div style="text-align:center;margin-top:1rem;font-size:.8rem;color:var(--text-muted)">Click any card to see full offering details</div>`;
+  setTimeout(()=>{res.querySelectorAll('.uc-score-fill').forEach(el=>{el.style.width=el.dataset.w;});},80);
+}
+
+function buildModelPicker(){
+  const grid=document.getElementById('modelPickerGrid');
+  if(!grid||grid.dataset.built)return;
+  grid.dataset.built='1';
+  getAllModels().forEach(m=>{
+    const c=document.createElement('div');c.className='model-pick-card';c.dataset.key=m.companyId+'::'+m.id;
+    c.innerHTML=`<div class="mpick-icon">${m.icon}</div><div class="mpick-name">${m.name}</div><div class="mpick-company" style="color:${m.companyColor}">${m.companyName}</div><div style="font-size:.68rem;color:var(--text-muted);margin-top:3px">${m.type}</div>`;
+    c.addEventListener('click',()=>togglePick(m.companyId,m.id,c));
+    grid.appendChild(c);
+  });
+}
+
+function togglePick(cId,oId,card){
+  const key=cId+'::'+oId;
+  const idx=selectedModels.findIndex(x=>x._key===key);
+  if(idx>-1){selectedModels.splice(idx,1);card.classList.remove('selected');}
+  else{if(selectedModels.length>=4){alert('Max 4 models.');return;}const m=getAllModels().find(x=>x.id===oId&&x.companyId===cId);selectedModels.push({...m,_key:key});card.classList.add('selected');}
+  updateTray();document.getElementById('compareRunBtn').disabled=selectedModels.length<2;
+}
+
+function updateTray(){
+  const tray=document.getElementById('selectedTray');
+  tray.innerHTML=selectedModels.length?selectedModels.map(m=>`<div class="tray-chip">${m.icon} ${m.name}<button onclick="removePick('${m._key}')">✕</button></div>`).join(''):'<span class="tray-hint">No models selected yet</span>';
+}
+
+function removePick(key){
+  selectedModels=selectedModels.filter(x=>x._key!==key);
+  document.querySelectorAll('.model-pick-card').forEach(c=>{if(c.dataset.key===key)c.classList.remove('selected');});
+  updateTray();document.getElementById('compareRunBtn').disabled=selectedModels.length<2;
+}
+
+function runManualCompare(){
+  if(selectedModels.length<2)return;
+  const rows=[
+    {label:'Company',fn:m=>`<span style="color:${m.companyColor};font-weight:600">${m.companyName}</span>`},
+    {label:'Type',fn:m=>m.type},
+    {label:'Version',fn:m=>`<span style="font-size:.8rem">${m.version}</span>`},
+    {label:'Input Price',fn:m=>`<strong style="color:var(--gold)">${m.pricing.input}</strong>`},
+    {label:'Output Price',fn:m=>`<strong style="color:var(--gold)">${m.pricing.output}</strong>`},
+    {label:'Free Tier',fn:m=>m.pricing.free},
+    {label:'Best For',fn:m=>`<span style="font-size:.82rem;color:var(--text-muted)">${m.bestFor}</span>`},
+    {label:'Top Use Cases',fn:m=>m.useCases.slice(0,3).map(u=>`<span class="project-pill" style="font-size:.7rem;padding:3px 8px;margin:2px 2px 2px 0;display:inline-block">${u}</span>`).join('')},
+    {label:'Key Strengths',fn:m=>(m.tags||[]).slice(0,4).map(t=>`<span class="tag" style="font-size:.68rem">${t}</span>`).join(' ')},
+    {label:"What's Coming",fn:m=>m.comingSoon.slice(0,2).map(x=>`<div class="coming-tag" style="font-size:.7rem;margin-bottom:2px">${x}</div>`).join('')},
+    {label:'Fun Fact',fn:m=>`<span style="font-size:.78rem;color:var(--text-muted);font-style:italic">${m.funFact}</span>`},
+  ];
+  const heads=selectedModels.map(m=>`<th><div class="model-head"><span class="cth-icon">${m.icon}</span><div><div class="cth-name">${m.name}</div><div class="cth-co" style="color:${m.companyColor}">${m.companyName}</div></div></div></th>`).join('');
+  const body=rows.map(r=>`<tr><td class="row-label">${r.label}</td>${selectedModels.map(m=>`<td>${r.fn(m)}</td>`).join('')}</tr>`).join('');
+  const wrap=document.getElementById('compareTableWrap');
+  wrap.innerHTML=`<div style="font-family:'Syne',sans-serif;font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin-bottom:1rem;margin-top:2rem">⚖️ Side-by-Side Comparison — ${selectedModels.length} Models</div><div class="compare-table-wrap"><table class="compare-table"><thead><tr><th>Feature</th>${heads}</tr></thead><tbody>${body}</tbody></table></div><div style="text-align:center;margin-top:1.5rem;font-size:.8rem;color:var(--text-muted)">Click any company card to view full offering details</div>`;
+  wrap.scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'){closeDetailModal();closeCompanyModal();if(document.getElementById('compareOverlay').classList.contains('open'))closeCompare();}
+});
+document.getElementById('companyModal').addEventListener('click',function(e){if(e.target===this)closeCompanyModal();});
+document.getElementById('detailOverlay').addEventListener('click',function(e){if(e.target===this)closeDetailModal();});
+document.getElementById('ucInput').addEventListener('keydown',e=>{if(e.key==='Enter')runUseCaseMatcher();});
+
+renderGrid();
+</script>
+</body>
+</html>
